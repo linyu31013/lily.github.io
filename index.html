@@ -1,77 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh‑CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=3">
-<title>参保证明预览</title>
-<style>
-  html,body{margin:0;padding:0;background:#3a3a3a;font-family:-apple-system,"PingFang SC",sans-serif;}
-  #bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;
-       padding:8px;background:#2b2b2b;color:#fff;font-size:14px;}
-  #bar button{background:#4a90e2;border:none;color:#fff;padding:6px 12px;border-radius:4px;font-size:14px;}
-  #bar button:disabled{background:#555;}
-  #wrap{padding:10px 0 40px;text-align:center;}
-  canvas{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);max-width:96%;height:auto;}
-  #tip{color:#ddd;font-size:14px;padding:40px 20px;text-align:center;line-height:1.8;}
-  #tip a{color:#4a90e2;}
-</style>
+<meta charset="UTF‑8">
+<title>主页</title>
 </head>
 <body>
-<div id="bar">
-  <button id="prev">上一页</button>
-  <span id="info">加载中…</span>
-  <button id="next">下一页</button>
-</div>
-<div id="wrap"><div id="tip">正在加载文档…</div></div>
-
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script>
-  var PDF_URL = "proof.pdf";
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-
-  var wrap = document.getElementById('wrap');
-  var info = document.getElementById('info');
-  var prevBtn = document.getElementById('prev');
-  var nextBtn = document.getElementById('next');
-  var pdfDoc = null, pageNum = 1, rendering = false;
-
-  function renderPage(n){
-    if(!pdfDoc || rendering) return;
-    rendering = true;
-    pdfDoc.getPage(n).then(function(page){
-      var viewport = page.getViewport({scale: 1.5});
-      var canvas = document.createElement('canvas');
-      var ctx = canvas.getContext('2d');
-      var dpr = window.devicePixelRatio || 1;
-      canvas.width = viewport.width * dpr;
-      canvas.height = viewport.height * dpr;
-      ctx.scale(dpr, dpr);
-      return page.render({canvasContext: ctx, viewport: viewport}).promise.then(function(){
-        wrap.innerHTML = '';
-        wrap.appendChild(canvas);
-        info.textContent = n + ' / ' + pdfDoc.numPages;
-        prevBtn.disabled = (n <= 1);
-        nextBtn.disabled = (n >= pdfDoc.numPages);
-        rendering = false;
-        window.scrollTo(0, 0);
-      });
-    }).catch(function(){
-      rendering = false;
-      wrap.innerHTML = '<div id="tip">预览失败，<a href="' + PDF_URL + '">点这里打开 PDF</a></div>';
-    });
-  }
-
-  pdfjsLib.getDocument(PDF_URL).promise.then(function(doc){
-    pdfDoc = doc;
-    renderPage(1);
-  }).catch(function(){
-    info.textContent = '';
-    wrap.innerHTML = '<div id="tip">文档加载失败，<a href="' + PDF_URL + '">点这里打开 PDF</a></div>';
-  });
-
-  prevBtn.onclick = function(){ if(pageNum > 1){ pageNum--; renderPage(pageNum); } };
-  nextBtn.onclick = function(){ if(pdfDoc && pageNum < pdfDoc.numPages){ pageNum++; renderPage(pageNum); } };
-</script>
+<h1>主页</h1>
 </body>
 </html>
